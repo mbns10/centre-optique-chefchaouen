@@ -1166,6 +1166,36 @@ background:linear-gradient(100deg,#fff 0,#C4B5FD 28%,#F9A8D4 55%,#7DD3FC 80%,#ff
 .hero .w{padding-top:300px;padding-bottom:110px}
 .arch{left:50%}
 .hero .hb{align-items:stretch}}
+/* ===== HERO : photo réelle de la boutique, cadre verre lumineux ===== */
+.hero .w{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(32px,5vw,72px);align-items:center}
+.hero-ph{position:relative;margin:0;padding:10px;border-radius:30px;
+background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
+border:1px solid rgba(196,181,253,.35);
+box-shadow:0 0 0 1px rgba(125,211,252,.15),0 0 60px rgba(139,92,246,.45),0 40px 90px rgba(5,3,30,.6);
+-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+animation:phIn 1.4s .35s cubic-bezier(.2,.7,.2,1) both,phGlow 6s 1.8s ease-in-out infinite alternate}
+.hero-ph:before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:2;
+background:linear-gradient(135deg,#C4B5FD,transparent 38%,#7DD3FC 68%,#F9A8D4);
+-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.hero-ph-in{position:relative;overflow:hidden;border-radius:21px;aspect-ratio:4/5;background:#16124A;
+animation:phReveal 1.5s .45s cubic-bezier(.2,.7,.2,1) both}
+.hero-ph img{position:absolute;left:0;top:-6%;width:100%;height:112%;max-width:none;object-fit:cover;object-position:50% 40%;will-change:transform}
+/* lumière violet / bleu discrète, sans masquer l'enseigne */
+.hero-ph-in:after{content:"";position:absolute;inset:0;pointer-events:none;
+background:linear-gradient(155deg,rgba(139,92,246,.30) 0,transparent 42%,rgba(56,189,248,.22) 100%),
+linear-gradient(0deg,rgba(11,10,36,.45) 0,transparent 32%)}
+@keyframes phIn{from{opacity:0;transform:translateY(46px) scale(.96)}}
+@keyframes phReveal{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes phGlow{to{box-shadow:0 0 0 1px rgba(125,211,252,.25),0 0 90px rgba(139,92,246,.6),0 40px 90px rgba(5,3,30,.6)}}
+.lite .hero-ph{-webkit-backdrop-filter:none;backdrop-filter:none;animation:phIn 1.2s .3s cubic-bezier(.2,.7,.2,1) both}
+@media(max-width:820px){
+.hero .w{grid-template-columns:1fr;gap:34px;padding-top:120px;padding-bottom:70px}
+.hero-ph{padding:8px;border-radius:24px}
+.hero-ph-in{aspect-ratio:4/3;border-radius:17px}
+.hero-ph img{object-position:50% 45%}
+.arch{left:70%}
+}
 </style>
 </head>
 <body>
@@ -1179,7 +1209,6 @@ background:linear-gradient(100deg,#fff 0,#C4B5FD 28%,#F9A8D4 55%,#7DD3FC 80%,#ff
 
 <header class="hero" id="home">
 <div class="hero-fx" aria-hidden="true"><div class="arch a1"></div><div class="arch a2"></div><div class="arch a3"></div></div>
-<canvas id="h3d" aria-hidden="true"></canvas>
 
 <div class="w"><div class="hero-c">
 <h1><span class="h1b">CENTRE OPTIQUE CHEFCHAOUEN</span><span class="h1t" data-i="slogan"></span></h1>
@@ -1188,7 +1217,11 @@ background:linear-gradient(100deg,#fff 0,#C4B5FD 28%,#F9A8D4 55%,#7DD3FC 80%,#ff
 <a class="btn p" href="#brands"><span data-i="c1"></span></a>
 <a class="btn o" href="#contact"><span data-i="c4"></span></a>
 </div>
-</div></div>
+</div>
+<figure class="hero-ph" id="hph">
+<div class="hero-ph-in"><img src="assets/images/gallery/facade-nuit.jpg" alt="Façade illuminée du Centre Optique Chefchaouen" width="1200" height="900" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.src='assets/images/gallery/accueil-bureau.jpg'"></div>
+</figure>
+</div>
 <a class="sd" href="#services" aria-label="Défiler"></a>
 </header>
 
@@ -1573,6 +1606,7 @@ gsap.from(f,{x:d=="l"?-200:d=="r"?200:0,y:d=="b"?220:70,opacity:0,scale:.86,dura
 if(!LITE)gsap.to(f.firstElementChild,{y:-80*s,ease:"none",scrollTrigger:hs})});
 gsap.to(".hero-c",{yPercent:-10,opacity:.15,ease:"none",scrollTrigger:hs});
 gsap.to(".hero-fx",{yPercent:10,ease:"none",scrollTrigger:hs});
+if(!LITE)gsap.fromTo("#hph img",{yPercent:-4},{yPercent:5,ease:"none",scrollTrigger:hs});
 gsap.to(".vid-t",{yPercent:-12,opacity:.2,ease:"none",scrollTrigger:{trigger:"#video",start:"center top",end:"bottom top",scrub:true}});
 gsap.from("#sv .sc",{opacity:0,y:60,stagger:.08,duration:1,ease:"power3.out",clearProps:"transform,opacity",scrollTrigger:at("#sv")});
 gsap.from("#bg",{opacity:0,y:60,duration:1.2,ease:"power3.out",clearProps:"transform,opacity",scrollTrigger:at("#bg")});
@@ -1633,58 +1667,6 @@ return true};
 document.addEventListener("click",e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
 const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute("href");
 if(h.length<2||!document.getElementById(h.slice(1)))return;e.preventDefault();cine(h)})})();
-/* ===== HERO 3D : lunettes flottantes (Three.js) ===== */
-(()=>{const cv=document.getElementById("h3d");
-if(!cv||matchMedia("(prefers-reduced-motion:reduce)").matches){cv&&cv.remove();return}
-const lite=document.documentElement.classList.contains("lite"),hero=document.getElementById("home");
-const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
-s.onload=init;s.onerror=()=>cv.remove();document.head.appendChild(s);
-function init(){const T=window.THREE;let r;
-try{r=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:!lite,powerPreference:"low-power"})}catch(e){cv.remove();return}
-r.setPixelRatio(Math.min(devicePixelRatio,lite?1.25:2));
-const sc=new T.Scene(),cam=new T.PerspectiveCamera(40,1,.1,100);cam.position.z=9;
-sc.add(new T.AmbientLight(0xb9a8ff,.9));
-[[0xa78bfa,2.2,-5,4,6],[0xffb86b,1.8,6,-3,5],[0x38bdf8,1.6,0,5,-4]].forEach(a=>{const l=new T.PointLight(a[0],a[1],40);l.position.set(a[2],a[3],a[4]);sc.add(l)});
-/* lunettes */
-const g=new T.Group(),
-fm=new T.MeshStandardMaterial({color:0xc9a8ff,metalness:.85,roughness:.22,emissive:0x2a1a66,emissiveIntensity:.5}),
-lm=new T.MeshPhysicalMaterial({color:0x9ad7ff,roughness:.05,transparent:true,opacity:.28,clearcoat:1,side:T.DoubleSide});
-[-1.35,1.35].forEach(x=>{const a=new T.Mesh(new T.TorusGeometry(1,.09,16,lite?48:96),fm);a.position.x=x;a.scale.y=.82;g.add(a);
-const b=new T.Mesh(new T.CircleGeometry(.98,48),lm);b.position.x=x;b.scale.y=.82;g.add(b)});
-const br=new T.Mesh(new T.TorusGeometry(.3,.06,12,32,Math.PI),fm);br.position.y=.12;g.add(br);
-[-2.4,2.4].forEach(x=>{const t=new T.Mesh(new T.CylinderGeometry(.05,.05,3.2,12),fm);t.rotation.x=Math.PI/2;t.position.set(x,.25,-1.55);g.add(t)});
-sc.add(g);
-/* objets flottants */
-const fg=new T.Group(),fl=[];sc.add(fg);
-const gm=new T.MeshPhysicalMaterial({color:0xc4b5fd,roughness:.05,transparent:true,opacity:.32,clearcoat:1}),
-wm=new T.MeshBasicMaterial({color:0xf9a8ff,wireframe:true,transparent:true,opacity:.45});
-const add=(geo,mat,x,y,z,sp)=>{const m=new T.Mesh(geo,mat);m.position.set(x,y,z);m.userData={sp,y0:y,ph:Math.random()*6};fg.add(m);fl.push(m)};
-add(new T.SphereGeometry(.7,32,32),gm,-4.2,2,-1,.6);
-add(new T.SphereGeometry(.4,24,24),gm,4.8,-2.2,0,.9);
-if(!lite){add(new T.IcosahedronGeometry(.6,0),wm,-3,-2.3,1,.8);add(new T.BoxGeometry(.7,.7,.7),wm,5,2.4,-2,.7)}
-/* particules */
-const N=lite?50:130,pa=new Float32Array(N*3);for(let i=0;i<N*3;i++)pa[i]=(Math.random()-.5)*16;
-const pg=new T.BufferGeometry();pg.setAttribute("position",new T.BufferAttribute(pa,3));
-const pts=new T.Points(pg,new T.PointsMaterial({color:0xe9d5ff,size:.05,transparent:true,opacity:.7}));sc.add(pts);
-/* taille / mise en page */
-const base=new T.Vector3();
-function size(){const w=hero.clientWidth,h=hero.clientHeight,m=w<820;
-r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
-base.set(m?0:2.9,m?1.9:.1,0);g.scale.setScalar(m?.42:1);fg.scale.setScalar(m?.55:1)}
-size();addEventListener("resize",size);
-/* souris + boucle */
-let mx=0,my=0,on=true,raf=0;const clk=new T.Clock();
-addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
-function loop(){cancelAnimationFrame(raf);if(!on||document.hidden)return;raf=requestAnimationFrame(loop);
-const t=clk.getElapsedTime();
-g.rotation.y+=((-.5+Math.sin(t*.5)*.25+mx*.6)-g.rotation.y)*.06;
-g.rotation.x+=((.12+my*.35+Math.sin(t*.7)*.05)-g.rotation.x)*.06;
-g.position.set(base.x,base.y+Math.sin(t*.9)*.18,0);
-fl.forEach(m=>{m.rotation.x+=.004*m.userData.sp;m.rotation.y+=.006*m.userData.sp;m.position.y=m.userData.y0+Math.sin(t*m.userData.sp+m.userData.ph)*.25});
-pts.rotation.y=t*.02;r.render(sc,cam)}
-new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on)loop()}).observe(hero);
-document.addEventListener("visibilitychange",loop);
-loop()}})();
 </script>
 </body>
 </html>
