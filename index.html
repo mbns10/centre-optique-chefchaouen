@@ -1213,6 +1213,85 @@ footer#ftr:before{animation:none}
 section h2.rv{filter:none}
 .it img{will-change:auto}
 .mas:hover .it:not(:hover) img{filter:none}
+
+/* ===== RENDEZ-VOUS : version compacte ===== */
+#rdv{padding:72px 0 80px}
+.rd{max-width:980px}
+
+/* en-tête */
+.rd-h{max-width:620px;margin-bottom:26px}
+.eyebrow{margin-bottom:12px;font-size:.7rem;gap:10px}
+.eyebrow:before{width:26px}
+#rdv h2{font-size:clamp(1.8rem,3.8vw,2.7rem);line-height:1.1;max-width:none;margin-bottom:10px}
+.rd-h .rd-p{font-size:.95rem;line-height:1.6;max-width:56ch}
+
+/* cartes d'étapes */
+.rst{padding:20px 24px 22px;margin-bottom:14px;border-radius:20px}
+.rst-h{gap:10px;margin-bottom:2px}
+.rst-h i{font-size:1rem}
+.rst-h h3{font-size:1.2rem}
+.rhint{font-size:.85rem;margin-bottom:12px}
+.rst-h+.rdt,.rst-h+.rfd{margin-top:14px}
+
+/* étape 01 : services, grille compacte */
+.rsg{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rsc{flex-direction:row;align-items:center;gap:12px;min-height:0;padding:12px 44px 12px 14px;border-radius:14px}
+.rsc svg{width:24px;height:24px;flex:none}
+.rsc b{font-size:.92rem;line-height:1.25;font-weight:600}
+.rsc:after{top:50%;translate:0 -50%;inset-inline-end:12px;width:18px;height:18px}
+.rsc:hover{transform:translateY(-2px)}
+.rsc[aria-pressed=true]:after{background-size:11px}
+
+/* étape 02 : calendrier à gauche, créneaux à droite */
+.rdt{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.rdt>*{min-width:0}
+.cal-h{margin-bottom:10px}
+.cal-h b{font-size:1.05rem}
+.cal-h button{width:34px;height:34px;font-size:1rem}
+.cal-g{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal-w{padding:2px 0;font-size:.66rem}
+.cal-d{aspect-ratio:auto;height:36px;min-height:0;border-radius:10px;font-size:.85rem}
+.rsum{min-height:1.3em;margin-bottom:12px;font-size:1.05rem}
+.rtm{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+.rtb{min-height:38px;font-size:.88rem}
+
+/* étape 03 : coordonnées */
+.rfd{grid-template-columns:1fr 1fr;gap:12px 14px}
+.rl{margin-bottom:5px;font-size:.82rem}
+.rfd input,.rfd textarea{min-height:44px;padding:10px 14px;border-radius:12px;font-size:.95rem}
+.rfd textarea{min-height:68px;height:68px;resize:vertical}
+
+/* validation : bouton + texte côte à côte */
+.rsub{flex-wrap:nowrap;align-items:center;gap:20px;margin-top:18px}
+#rsend{flex:none;width:auto;min-height:48px;padding:0 28px;font-size:.95rem;gap:10px}
+#rsend svg{width:19px;height:19px}
+.rnote{flex:1 1 auto;max-width:none;font-size:.82rem;line-height:1.5}
+#rn{margin-top:12px;font-size:.9rem}
+
+/* tablette */
+@media(max-width:900px){
+.rsg{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* mobile et petite tablette : une seule colonne */
+@media(max-width:700px){
+#rdv{padding:52px 0 64px}
+.rd-h{margin-bottom:20px}
+#rdv h2{font-size:clamp(1.6rem,7.5vw,2.1rem)}
+.rst{padding:16px 14px 18px;border-radius:18px;margin-bottom:12px}
+.rdt{grid-template-columns:1fr;gap:18px}
+.cal-d{height:38px}
+.rtm{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.rtb{min-height:40px;font-size:.85rem}
+.rfd{grid-template-columns:1fr;gap:10px}
+.rsub{flex-direction:column;align-items:stretch;gap:12px;margin-top:16px}
+#rsend{width:100%;min-height:50px}
+.rnote{text-align:center;flex:none}
+}
+@media(max-width:400px){
+.rsg{grid-template-columns:1fr}
+.rtm{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
